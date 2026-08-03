@@ -3,6 +3,7 @@ import 'package:gap/gap.dart';
 import 'package:meals_app/data/food_data.dart';
 import 'package:meals_app/pages/add_meal.dart';
 import 'package:meals_app/widget/custom_food_card.dart';
+import 'package:meals_app/pages/details_screen.dart';
 
 class Homescreen extends StatelessWidget {
   const Homescreen({super.key});
@@ -16,9 +17,7 @@ class Homescreen extends StatelessWidget {
         onPressed: () {
           Navigator.push(
             context,
-            MaterialPageRoute(
-              builder: (context) => const AddMeal(),
-            ),
+            MaterialPageRoute(builder: (context) => const AddMeal()),
           );
         },
         backgroundColor: Colors.white,
@@ -91,9 +90,20 @@ class Homescreen extends StatelessWidget {
                   ),
 
                   itemBuilder: (context, index) {
-                    return CustomFoodCard(
-                      image: foods[index].image,
-                      title: foods[index].title,
+                    return GestureDetector(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) =>
+                                DetailsScreen(food: foods[index]),
+                          ),
+                        );
+                      },
+                      child: CustomFoodCard(
+                        image: foods[index].image,
+                        title: foods[index].title,
+                      ),
                     );
                   },
                 ),

@@ -1,15 +1,15 @@
 class MealModel {
   final String image;
-  final String title;
-  final double rate;
-  final String time;
+  final String name;
   final String description;
+  final double rating;
+  final String time;
 
   MealModel({
     required this.image,
-    required this.title,
-    required this.rate,
-    required this.time,
+    required this.name,
     required this.description,
+    required this.rating,
+    required this.time,
   });
 }
