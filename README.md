@@ -1,21 +1,19 @@
+# 🍽️ Meals App
 
-# meals_app
+A Flutter application that displays meals using **TheMealDB API**. Users can browse meals, view meal details, and enjoy a clean and responsive user interface.
 
-A new Flutter project.
+## 🚀 Features
 
-## Getting Started
+- Browse meals
+- View meal details
+- API Integration using Dio
+- Responsive UI
+- Clean Design
 
-This project is a starting point for a Flutter application.
+## 🛠️ Tech Stack
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
-=======
-# Meals-app
->>>>>>> 7dedb796e62bffb0ae7c4d4e476a09941d281bc0
+- Flutter
+- Dart
+- Dio
+- REST API
+- TheMealDB API
