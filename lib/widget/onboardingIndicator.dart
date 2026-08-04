@@ -9,7 +9,7 @@ class CustomIndicator extends StatelessWidget {
   Widget build(BuildContext context) {
     return AnimatedContainer(
       duration: const Duration(milliseconds: 300),
-      width: isActive ? 24 : 24,
+      width: isActive ? 24 : 8,
       height: 6,
       decoration: BoxDecoration(
         color: isActive ? Colors.white : Colors.white54,

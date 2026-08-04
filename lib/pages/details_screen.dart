@@ -1,65 +1,78 @@
 import 'package:flutter/material.dart';
-import 'package:meals_app/model/food_model.dart';
+import 'package:meals_app/model/meal_model.dart';
 
 class DetailsScreen extends StatelessWidget {
-  final FoodModel food;
+  final MealModel meal;
 
-  const DetailsScreen({super.key, required this.food});
+  const DetailsScreen({
+    super.key,
+    required this.meal,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(food.title)),
-      body: Padding(
+      appBar: AppBar(
+        title: Text(meal.title),
+      ),
+      body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Center(
-              child: Image.asset(
-                food.image,
-                width: double.infinity,
-                height: 300,
-                fit: BoxFit.cover,
-              ),
+            Image.network(
+              meal.image,
+              width: double.infinity,
+              height: 300,
+              fit: BoxFit.cover,
             ),
+
             const SizedBox(height: 20),
 
             Text(
-              food.title,
-              style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+              meal.title,
+              style: const TextStyle(
+                fontSize: 28,
+                fontWeight: FontWeight.bold,
+              ),
             ),
 
-            const SizedBox(height: 10),
+            const SizedBox(height: 20),
 
             Row(
               children: [
-                const Icon(Icons.access_time, color: Colors.orange),
+                const Icon(Icons.category, color: Colors.orange),
                 const SizedBox(width: 5),
-                Text(food.time),
-                Spacer(),
-                const Icon(Icons.star, color: Colors.orange),
-                const SizedBox(width: 5),
-                Text(food.rating.toString()),
+                Text(meal.category),
 
-                //const SizedBox(width: 20),
+                const Spacer(),
+
+                const Icon(Icons.location_on, color: Colors.orange),
+                const SizedBox(width: 5),
+                Text(meal.area),
               ],
             ),
 
             const SizedBox(height: 20),
 
-            const Divider(color: Colors.grey, thickness: 1),
+            const Divider(),
 
             const Text(
               "Description",
-              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+              style: TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.bold,
+              ),
             ),
 
             const SizedBox(height: 10),
 
             Text(
-              food.description,
-              style: const TextStyle(fontSize: 16, color: Colors.grey),
+              meal.description,
+              style: const TextStyle(
+                fontSize: 16,
+                color: Colors.grey,
+              ),
             ),
           ],
         ),
